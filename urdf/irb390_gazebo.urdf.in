@@ -1,0 +1,1135 @@
+<?xml version="1.0"?>
+<!-- DIGENERATE oleh tools/make_gazebo_urdf.py, jangan edit manual. Placeholder @...@ diisi oleh launch/gazebo.launch.py -->
+<robot name="irb390">
+  <material name="mat_base_link">
+    <color rgba="0.806000 0.806000 0.806000 1.000000" />
+  </material>
+  <material name="mat_platform">
+    <color rgba="0.806000 0.806000 0.806000 1.000000" />
+  </material>
+  <material name="mat_tool_flange">
+    <color rgba="0.051000 0.051000 0.051000 1.000000" />
+  </material>
+  <material name="mat_upper_arm_1">
+    <color rgba="0.806000 0.806000 0.806000 1.000000" />
+  </material>
+  <material name="mat_upper_arm_2">
+    <color rgba="0.806000 0.806000 0.806000 1.000000" />
+  </material>
+  <material name="mat_upper_arm_3">
+    <color rgba="0.806000 0.806000 0.806000 1.000000" />
+  </material>
+  <material name="mat_shaft4_inner">
+    <color rgba="0.502000 0.512000 0.540000 1.000000" />
+  </material>
+  <material name="mat_shaft4_outer">
+    <color rgba="0.502000 0.512000 0.540000 1.000000" />
+  </material>
+  <material name="mat_shaft5_inner">
+    <color rgba="0.502000 0.512000 0.540000 1.000000" />
+  </material>
+  <material name="mat_shaft5_outer">
+    <color rgba="0.502000 0.512000 0.540000 1.000000" />
+  </material>
+  <material name="mat_rod_1_n">
+    <color rgba="0.622000 0.655000 0.655000 1.000000" />
+  </material>
+  <material name="mat_rod_1_p">
+    <color rgba="0.622000 0.655000 0.655000 1.000000" />
+  </material>
+  <material name="mat_rod_2_n">
+    <color rgba="0.622000 0.655000 0.655000 1.000000" />
+  </material>
+  <material name="mat_rod_2_p">
+    <color rgba="0.622000 0.655000 0.655000 1.000000" />
+  </material>
+  <material name="mat_rod_3_n">
+    <color rgba="0.622000 0.655000 0.655000 1.000000" />
+  </material>
+  <material name="mat_rod_3_p">
+    <color rgba="0.622000 0.655000 0.655000 1.000000" />
+  </material>
+  <link name="world" />
+  <joint name="world_joint" type="fixed">
+    <parent link="world" />
+    <child link="base_link" />
+    <origin xyz="0 0 1.5" rpy="0 0 0" />
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0019093186 -0.00038742659 0.17747632" rpy="0 0 0" />
+      <mass value="30" />
+      <inertia ixx="2.1988977" ixy="-0.00071986109" ixz="-0.01420869" iyy="2.1960821" iyz="0.0015118029" izz="3.5093535" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/base_link.stl" />
+      </geometry>
+      <material name="mat_base_link" />
+    </visual>
+  </link>
+  <link name="upper_arm_1">
+    <inertial>
+      <origin xyz="0.19578098 -0.00027501309 -0.027542427" rpy="0 0 0" />
+      <mass value="2.5" />
+      <inertia ixx="0.0064985611" ixy="-9.3447542e-05" ixz="0.01114184" iyy="0.077547002" iyz="2.1088577e-05" izz="0.076790688" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/upper_arm_1.stl" />
+      </geometry>
+      <material name="mat_upper_arm_1" />
+    </visual>
+  </link>
+  <joint name="shoulder_1" type="revolute">
+    <parent link="base_link" />
+    <child link="upper_arm_1" />
+    <origin xyz="0.000000 -0.413520 0.000000" rpy="0.000000 -0.000000 -1.570796" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit lower="-0.9" upper="1.6" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <link name="rod_1_p_gimbal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-05" ixy="0" ixz="0" iyy="1e-05" iyz="0" izz="1e-05" />
+    </inertial>
+  </link>
+  <link name="rod_1_p">
+    <inertial>
+      <origin xyz="3.7880851e-06 4.8354093e-05 0.57540513" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixx="0.045205723" ixy="4.7533267e-11" ixz="6.1504232e-08" iyy="0.045179058" iyz="-2.9729248e-05" izz="8.4950817e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/rod_1_p.stl" />
+      </geometry>
+      <material name="mat_rod_1_p" />
+    </visual>
+  </link>
+  <joint name="rod_1_p_a" type="revolute">
+    <parent link="upper_arm_1" />
+    <child link="rod_1_p_gimbal" />
+    <origin xyz="0.494047 0.112200 -0.088439" rpy="-2.378320 -0.000000 1.570796" />
+    <axis xyz="1.000000 0.000000 0.000000" />
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <joint name="rod_1_p_b" type="revolute">
+    <parent link="rod_1_p_gimbal" />
+    <child link="rod_1_p" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <link name="rod_1_n_gimbal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-05" ixy="0" ixz="0" iyy="1e-05" iyz="0" izz="1e-05" />
+    </inertial>
+  </link>
+  <link name="rod_1_n">
+    <inertial>
+      <origin xyz="-4.7541985e-06 -0.00038524027 0.5747541" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixx="0.045205733" ixy="-1.285203e-11" ixz="1.6807833e-09" iyy="0.045179068" iyz="-2.9700748e-05" izz="8.4950964e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/rod_1_n.stl" />
+      </geometry>
+      <material name="mat_rod_1_n" />
+    </visual>
+  </link>
+  <joint name="rod_1_n_a" type="revolute">
+    <parent link="upper_arm_1" />
+    <child link="rod_1_n_gimbal" />
+    <origin xyz="0.494047 -0.112200 -0.088439" rpy="-2.378320 -0.000000 1.570796" />
+    <axis xyz="1.000000 0.000000 0.000000" />
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <joint name="rod_1_n_b" type="revolute">
+    <parent link="rod_1_n_gimbal" />
+    <child link="rod_1_n" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <link name="upper_arm_2">
+    <inertial>
+      <origin xyz="0.19732088 -0.00027532585 -0.012383297" rpy="0 0 0" />
+      <mass value="2.5" />
+      <inertia ixx="0.005205272" ixy="-9.5240685e-05" ixz="0.0056147394" iyy="0.077546111" iyz="1.1959114e-05" izz="0.078083087" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/upper_arm_2.stl" />
+      </geometry>
+      <material name="mat_upper_arm_2" />
+    </visual>
+  </link>
+  <joint name="shoulder_2" type="revolute">
+    <parent link="base_link" />
+    <child link="upper_arm_2" />
+    <origin xyz="0.358119 0.206760 0.000000" rpy="0.000000 -0.000000 0.523599" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit lower="-0.9" upper="1.6" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <link name="rod_2_p_gimbal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-05" ixy="0" ixz="0" iyy="1e-05" iyz="0" izz="1e-05" />
+    </inertial>
+  </link>
+  <link name="rod_2_p">
+    <inertial>
+      <origin xyz="4.296204e-06 -0.022622661 0.54378939" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixx="0.045205721" ixy="1.7104098e-11" ixz="4.0361427e-08" iyy="0.045179056" iyz="-2.9714935e-05" izz="8.4950852e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/rod_2_p.stl" />
+      </geometry>
+      <material name="mat_rod_2_p" />
+    </visual>
+  </link>
+  <joint name="rod_2_p_a" type="revolute">
+    <parent link="upper_arm_2" />
+    <child link="rod_2_p_gimbal" />
+    <origin xyz="0.494047 0.112200 -0.088439" rpy="-2.378320 0.000000 1.570796" />
+    <axis xyz="1.000000 0.000000 0.000000" />
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <joint name="rod_2_p_b" type="revolute">
+    <parent link="rod_2_p_gimbal" />
+    <child link="rod_2_p" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <link name="rod_2_n_gimbal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-05" ixy="0" ixz="0" iyy="1e-05" iyz="0" izz="1e-05" />
+    </inertial>
+  </link>
+  <link name="rod_2_n">
+    <inertial>
+      <origin xyz="-5.1859779e-06 -0.02308486 0.54342505" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixx="0.045205732" ixy="-1.0153226e-11" ixz="4.9074574e-08" iyy="0.045179067" iyz="-2.9700211e-05" izz="8.4950954e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/rod_2_n.stl" />
+      </geometry>
+      <material name="mat_rod_2_n" />
+    </visual>
+  </link>
+  <joint name="rod_2_n_a" type="revolute">
+    <parent link="upper_arm_2" />
+    <child link="rod_2_n_gimbal" />
+    <origin xyz="0.494047 -0.112200 -0.088439" rpy="-2.378320 0.000000 1.570796" />
+    <axis xyz="1.000000 0.000000 0.000000" />
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <joint name="rod_2_n_b" type="revolute">
+    <parent link="rod_2_n_gimbal" />
+    <child link="rod_2_n" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <link name="upper_arm_3">
+    <inertial>
+      <origin xyz="0.19578644 -0.00027645797 -0.027512662" rpy="0 0 0" />
+      <mass value="2.5" />
+      <inertia ixx="0.0064896352" ixy="-9.1350942e-05" ixz="0.01112008" iyy="0.077546338" iyz="2.9260304e-05" izz="0.076799034" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/upper_arm_3.stl" />
+      </geometry>
+      <material name="mat_upper_arm_3" />
+    </visual>
+  </link>
+  <joint name="shoulder_3" type="revolute">
+    <parent link="base_link" />
+    <child link="upper_arm_3" />
+    <origin xyz="-0.358119 0.206760 0.000000" rpy="0.000000 -0.000000 2.617994" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit lower="-0.9" upper="1.6" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <link name="rod_3_p_gimbal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-05" ixy="0" ixz="0" iyy="1e-05" iyz="0" izz="1e-05" />
+    </inertial>
+  </link>
+  <link name="rod_3_p">
+    <inertial>
+      <origin xyz="5.1032105e-06 4.9957463e-05 0.57515535" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixx="0.045205754" ixy="-1.4658541e-09" ixz="-3.2303129e-07" iyy="0.045179089" iyz="-2.9739308e-05" izz="8.4950834e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/rod_3_p.stl" />
+      </geometry>
+      <material name="mat_rod_3_p" />
+    </visual>
+  </link>
+  <joint name="rod_3_p_a" type="revolute">
+    <parent link="upper_arm_3" />
+    <child link="rod_3_p_gimbal" />
+    <origin xyz="0.494047 0.112200 -0.088439" rpy="-2.378320 -0.000000 1.570796" />
+    <axis xyz="1.000000 0.000000 0.000000" />
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <joint name="rod_3_p_b" type="revolute">
+    <parent link="rod_3_p_gimbal" />
+    <child link="rod_3_p" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <link name="rod_3_n_gimbal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-05" ixy="0" ixz="0" iyy="1e-05" iyz="0" izz="1e-05" />
+    </inertial>
+  </link>
+  <link name="rod_3_n">
+    <inertial>
+      <origin xyz="-1.1259273e-05 -0.0016150389 0.57325815" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixx="0.045205735" ixy="-1.5311568e-09" ixz="-3.1615803e-07" iyy="0.04517907" iyz="-2.9723132e-05" izz="8.4951016e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/rod_3_n.stl" />
+      </geometry>
+      <material name="mat_rod_3_n" />
+    </visual>
+  </link>
+  <joint name="rod_3_n_a" type="revolute">
+    <parent link="upper_arm_3" />
+    <child link="rod_3_n_gimbal" />
+    <origin xyz="0.494047 -0.112200 -0.088439" rpy="-2.378320 -0.000000 1.570796" />
+    <axis xyz="1.000000 0.000000 0.000000" />
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <joint name="rod_3_n_b" type="revolute">
+    <parent link="rod_3_n_gimbal" />
+    <child link="rod_3_n" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <link name="platform_x">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-05" ixy="0" ixz="0" iyy="1e-05" iyz="0" izz="1e-05" />
+    </inertial>
+  </link>
+  <link name="platform_y">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-05" ixy="0" ixz="0" iyy="1e-05" iyz="0" izz="1e-05" />
+    </inertial>
+  </link>
+  <link name="platform">
+    <inertial>
+      <origin xyz="0.00036065322 -0.014314939 -0.0056445742" rpy="0 0 0" />
+      <mass value="1.2" />
+      <inertia ixx="0.0069099514" ixy="1.0242365e-05" ixz="3.9061465e-06" iyy="0.0052383404" iyz="0.00011530502" izz="0.0098745748" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/platform.stl" />
+      </geometry>
+      <material name="mat_platform" />
+    </visual>
+    <collision>
+      <origin xyz="-7.4505806e-09 0.011001639 0.016235728" rpy="0 0 0" />
+      <geometry>
+        <box size="0.36319272 0.34040062 0.18499603" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="delta_x" type="prismatic">
+    <parent link="base_link" />
+    <child link="platform_x" />
+    <origin xyz="0.000000 0.000000 -0.919710" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="1.000000 0.000000 0.000000" />
+    <limit lower="-1.0" upper="1.0" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <joint name="delta_y" type="prismatic">
+    <parent link="platform_x" />
+    <child link="platform_y" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit lower="-1.0" upper="1.0" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <joint name="delta_z" type="prismatic">
+    <parent link="platform_y" />
+    <child link="platform" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-1.0" upper="1.0" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <link name="tool_flange">
+    <inertial>
+      <origin xyz="-0.011138558 -1.96198e-05 -0.16652303" rpy="0 0 0" />
+      <mass value="0.8" />
+      <inertia ixx="0.0030902125" ixy="-4.9154315e-07" ixz="-9.157607e-05" iyy="0.0038878888" iyz="4.2770451e-07" izz="0.0024991216" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/tool_flange.stl" />
+      </geometry>
+      <material name="mat_tool_flange" />
+    </visual>
+    <collision>
+      <origin xyz="-0.007086616 -6.955117e-06 -0.17015985" rpy="0 0 0" />
+      <geometry>
+        <box size="0.22866141 0.1557324 0.21968501" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="axis4_tool" type="continuous">
+    <parent link="platform" />
+    <child link="tool_flange" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <link name="tool0" />
+  <joint name="tool0_fixed" type="fixed">
+    <parent link="tool_flange" />
+    <child link="tool0" />
+    <origin xyz="0.000000 0.000000 -0.279990" rpy="0.000000 0.000000 0.000000" />
+  </joint>
+  <link name="shaft4_inner_gimbal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-05" ixy="0" ixz="0" iyy="1e-05" iyz="0" izz="1e-05" />
+    </inertial>
+  </link>
+  <link name="shaft4_inner">
+    <inertial>
+      <origin xyz="-0.0018615279 0.0035796373 0.37497211" rpy="0 0 0" />
+      <mass value="0.6" />
+      <inertia ixx="0.037772973" ixy="1.5855182e-06" ixz="0.00018395559" iyy="0.037758519" iyz="-0.00035883546" izz="9.6221985e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/shaft4_inner.stl" />
+      </geometry>
+      <material name="mat_shaft4_inner" />
+    </visual>
+  </link>
+  <link name="shaft4_outer">
+    <inertial>
+      <origin xyz="3.4299253e-06 -0.00015338918 0.56703306" rpy="0 0 0" />
+      <mass value="0.6" />
+      <inertia ixx="0.034337405" ixy="3.9957803e-08" ixz="1.1693243e-07" iyy="0.034330166" iyz="-1.1142128e-06" izz="0.000251076" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/shaft4_outer.stl" />
+      </geometry>
+      <material name="mat_shaft4_outer" />
+    </visual>
+  </link>
+  <joint name="shaft4_a" type="revolute">
+    <parent link="base_link" />
+    <child link="shaft4_inner_gimbal" />
+    <origin xyz="0.000000 -0.088440 0.134190" rpy="-3.135413 -0.000000 3.141593" />
+    <axis xyz="1.000000 0.000000 0.000000" />
+    <limit lower="-1.0" upper="1.0" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <joint name="shaft4_b" type="revolute">
+    <parent link="shaft4_inner_gimbal" />
+    <child link="shaft4_inner" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit lower="-1.0" upper="1.0" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <joint name="shaft4_ext" type="prismatic">
+    <parent link="shaft4_inner" />
+    <child link="shaft4_outer" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-0.3" upper="0.3" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <link name="shaft5_inner_gimbal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-05" ixy="0" ixz="0" iyy="1e-05" iyz="0" izz="1e-05" />
+    </inertial>
+  </link>
+  <link name="shaft5_inner">
+    <inertial>
+      <origin xyz="5.7186523e-07 0.00023130253 0.37472541" rpy="0 0 0" />
+      <mass value="0.6" />
+      <inertia ixx="0.037771988" ixy="6.2823175e-10" ixz="1.020636e-07" iyy="0.037760005" iyz="-4.0424884e-05" izz="9.1949752e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/shaft5_inner.stl" />
+      </geometry>
+      <material name="mat_shaft5_inner" />
+    </visual>
+  </link>
+  <link name="shaft5_outer">
+    <inertial>
+      <origin xyz="-7.9337376e-08 -0.00042440136 0.57443481" rpy="0 0 0" />
+      <mass value="0.6" />
+      <inertia ixx="0.03433742" ixy="1.3355242e-09" ixz="6.3736144e-09" iyy="0.034330125" iyz="-3.6131835e-05" izz="0.00025111396" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://delta_juhdi/meshes/shaft5_outer.stl" />
+      </geometry>
+      <material name="mat_shaft5_outer" />
+    </visual>
+  </link>
+  <joint name="shaft5_a" type="revolute">
+    <parent link="base_link" />
+    <child link="shaft5_inner_gimbal" />
+    <origin xyz="0.000000 0.119130 0.134220" rpy="-3.017674 -0.000000 3.141593" />
+    <axis xyz="1.000000 0.000000 0.000000" />
+    <limit lower="-1.0" upper="1.0" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <joint name="shaft5_b" type="revolute">
+    <parent link="shaft5_inner_gimbal" />
+    <child link="shaft5_inner" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 1.000000 0.000000" />
+    <limit lower="-1.0" upper="1.0" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <joint name="shaft5_ext" type="prismatic">
+    <parent link="shaft5_inner" />
+    <child link="shaft5_outer" />
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000" />
+    <axis xyz="0.000000 0.000000 1.000000" />
+    <limit lower="-0.3" upper="0.3" effort="100" velocity="10" />
+    <dynamics damping="0.05" friction="0.0" />
+  </joint>
+  <link name="vacuum_cup">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="1.15625e-05" ixy="0" ixz="0" iyy="1.15625e-05" iyz="0" izz="1.5625e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.015" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.025" length="0.03" />
+      </geometry>
+      <material name="mat_vacuum_cup">
+        <color rgba="0.08 0.08 0.08 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="vacuum_cup_joint" type="fixed">
+    <parent link="tool0" />
+    <child link="vacuum_cup" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="vacuum_cup_tip" />
+  <joint name="vacuum_cup_tip_joint" type="fixed">
+    <parent link="tool0" />
+    <child link="vacuum_cup_tip" />
+    <origin xyz="0 0 -0.03" rpy="0 0 0" />
+  </joint>
+  <link name="hand_camera_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="1.4166667e-05" ixy="0" ixz="0" iyy="7.5e-06" iyz="0" izz="1.4166667e-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.05 0.03" />
+      </geometry>
+      <material name="mat_hand_camera_link">
+        <color rgba="0.05 0.05 0.35 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="hand_camera_link_joint" type="fixed">
+    <parent link="platform" />
+    <child link="hand_camera_link" />
+    <origin xyz="0 0.1 -0.25" rpy="0 1.5707963 0" />
+  </joint>
+  <gazebo reference="hand_camera_link">
+    <gravity>false</gravity>
+    <sensor name="hand_camera" type="camera">
+      <always_on>1</always_on>
+      <update_rate>15</update_rate>
+      <visualize>false</visualize>
+      <topic>/hand_camera/image_raw</topic>
+      <camera>
+        <horizontal_fov>1.3</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.03</near>
+          <far>3.0</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <gazebo reference="base_link">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="upper_arm_1">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="rod_1_p_gimbal">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="rod_1_p">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="rod_1_n_gimbal">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="rod_1_n">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="upper_arm_2">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="rod_2_p_gimbal">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="rod_2_p">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="rod_2_n_gimbal">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="rod_2_n">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="upper_arm_3">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="rod_3_p_gimbal">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="rod_3_p">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="rod_3_n_gimbal">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="rod_3_n">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="platform_x">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="platform_y">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="platform">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="tool_flange">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="shaft4_inner_gimbal">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="shaft4_inner">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="shaft4_outer">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="shaft5_inner_gimbal">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="shaft5_inner">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo reference="shaft5_outer">
+    <gravity>false</gravity>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_1_1_green</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_1_1_green/attach</attach_topic>
+      <detach_topic>/vacuum/cube_1_1_green/detach</detach_topic>
+      <output_topic>/vacuum/cube_1_1_green/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_1_3_red</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_1_3_red/attach</attach_topic>
+      <detach_topic>/vacuum/cube_1_3_red/detach</detach_topic>
+      <output_topic>/vacuum/cube_1_3_red/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_1_5_blue</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_1_5_blue/attach</attach_topic>
+      <detach_topic>/vacuum/cube_1_5_blue/detach</detach_topic>
+      <output_topic>/vacuum/cube_1_5_blue/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_1_7_green</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_1_7_green/attach</attach_topic>
+      <detach_topic>/vacuum/cube_1_7_green/detach</detach_topic>
+      <output_topic>/vacuum/cube_1_7_green/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_1_9_red</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_1_9_red/attach</attach_topic>
+      <detach_topic>/vacuum/cube_1_9_red/detach</detach_topic>
+      <output_topic>/vacuum/cube_1_9_red/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_3_1_red</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_3_1_red/attach</attach_topic>
+      <detach_topic>/vacuum/cube_3_1_red/detach</detach_topic>
+      <output_topic>/vacuum/cube_3_1_red/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_3_3_blue</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_3_3_blue/attach</attach_topic>
+      <detach_topic>/vacuum/cube_3_3_blue/detach</detach_topic>
+      <output_topic>/vacuum/cube_3_3_blue/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_3_5_green</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_3_5_green/attach</attach_topic>
+      <detach_topic>/vacuum/cube_3_5_green/detach</detach_topic>
+      <output_topic>/vacuum/cube_3_5_green/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_3_7_red</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_3_7_red/attach</attach_topic>
+      <detach_topic>/vacuum/cube_3_7_red/detach</detach_topic>
+      <output_topic>/vacuum/cube_3_7_red/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_3_9_blue</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_3_9_blue/attach</attach_topic>
+      <detach_topic>/vacuum/cube_3_9_blue/detach</detach_topic>
+      <output_topic>/vacuum/cube_3_9_blue/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_neg3_1_red</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_neg3_1_red/attach</attach_topic>
+      <detach_topic>/vacuum/cube_neg3_1_red/detach</detach_topic>
+      <output_topic>/vacuum/cube_neg3_1_red/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_neg3_3_blue</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_neg3_3_blue/attach</attach_topic>
+      <detach_topic>/vacuum/cube_neg3_3_blue/detach</detach_topic>
+      <output_topic>/vacuum/cube_neg3_3_blue/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_neg3_5_green</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_neg3_5_green/attach</attach_topic>
+      <detach_topic>/vacuum/cube_neg3_5_green/detach</detach_topic>
+      <output_topic>/vacuum/cube_neg3_5_green/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_neg3_7_red</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_neg3_7_red/attach</attach_topic>
+      <detach_topic>/vacuum/cube_neg3_7_red/detach</detach_topic>
+      <output_topic>/vacuum/cube_neg3_7_red/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_neg3_9_blue</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_neg3_9_blue/attach</attach_topic>
+      <detach_topic>/vacuum/cube_neg3_9_blue/detach</detach_topic>
+      <output_topic>/vacuum/cube_neg3_9_blue/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_neg1_1_blue</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_neg1_1_blue/attach</attach_topic>
+      <detach_topic>/vacuum/cube_neg1_1_blue/detach</detach_topic>
+      <output_topic>/vacuum/cube_neg1_1_blue/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_neg1_3_green</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_neg1_3_green/attach</attach_topic>
+      <detach_topic>/vacuum/cube_neg1_3_green/detach</detach_topic>
+      <output_topic>/vacuum/cube_neg1_3_green/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_neg1_5_red</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_neg1_5_red/attach</attach_topic>
+      <detach_topic>/vacuum/cube_neg1_5_red/detach</detach_topic>
+      <output_topic>/vacuum/cube_neg1_5_red/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_neg1_7_blue</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_neg1_7_blue/attach</attach_topic>
+      <detach_topic>/vacuum/cube_neg1_7_blue/detach</detach_topic>
+      <output_topic>/vacuum/cube_neg1_7_blue/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_neg1_9_green</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_neg1_9_green/attach</attach_topic>
+      <detach_topic>/vacuum/cube_neg1_9_green/detach</detach_topic>
+      <output_topic>/vacuum/cube_neg1_9_green/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_9_1_green</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_9_1_green/attach</attach_topic>
+      <detach_topic>/vacuum/cube_9_1_green/detach</detach_topic>
+      <output_topic>/vacuum/cube_9_1_green/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_9_3_red</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_9_3_red/attach</attach_topic>
+      <detach_topic>/vacuum/cube_9_3_red/detach</detach_topic>
+      <output_topic>/vacuum/cube_9_3_red/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_9_5_blue</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_9_5_blue/attach</attach_topic>
+      <detach_topic>/vacuum/cube_9_5_blue/detach</detach_topic>
+      <output_topic>/vacuum/cube_9_5_blue/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_9_7_green</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_9_7_green/attach</attach_topic>
+      <detach_topic>/vacuum/cube_9_7_green/detach</detach_topic>
+      <output_topic>/vacuum/cube_9_7_green/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="@DJ_LIB@" name="@DJ_NAME@">
+      <parent_link>tool_flange</parent_link>
+      <child_model>cube_9_9_red</child_model>
+      <child_link>link</child_link>
+      <attach_topic>/vacuum/cube_9_9_red/attach</attach_topic>
+      <detach_topic>/vacuum/cube_9_9_red/detach</detach_topic>
+      <output_topic>/vacuum/cube_9_9_red/state</output_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+      <initial_attach>false</initial_attach>
+    </plugin>
+  </gazebo>
+  <ros2_control name="DeltaSystem" type="system">
+    <hardware>
+      <plugin>@HW_PLUGIN@</plugin>
+    </hardware>
+    <joint name="shoulder_1">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rod_1_p_a">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rod_1_p_b">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rod_1_n_a">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rod_1_n_b">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="shoulder_2">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rod_2_p_a">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rod_2_p_b">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rod_2_n_a">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rod_2_n_b">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="shoulder_3">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rod_3_p_a">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rod_3_p_b">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rod_3_n_a">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rod_3_n_b">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="delta_x">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="delta_y">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="delta_z">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="axis4_tool">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="shaft4_a">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="shaft4_b">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="shaft4_ext">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="shaft5_a">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="shaft5_b">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="shaft5_ext">
+      <command_interface name="position" />
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="@SIM_PLUGIN_LIB@" name="@SIM_PLUGIN_NAME@">
+      <parameters>@CONTROLLERS_YAML@</parameters>
+    </plugin>
+  </gazebo>
+</robot>

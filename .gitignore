@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# ROS 2 / colcon (jika build dijalankan di folder ini)
+build/
+install/
+log/
+
+# Editor & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Log & rekaman rosbag sementara
+*.log
+*.db3
+*.mcap

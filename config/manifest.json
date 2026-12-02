@@ -1,0 +1,508 @@
+{
+ "scale_m_per_unit": 0.03,
+ "frame": "ROS: x,y bidang base, z ke atas; EE di z negatif; lengan 1 menghadap -Y",
+ "shoulder_radius_m": 0.41352,
+ "upper_arm_m": 0.5019,
+ "lower_arm_m": 1.150424407005149,
+ "rod_half_spacing_m": 0.11220000000000001,
+ "platform_radius_m": 0.11228999999999999,
+ "theta0_deg": 10.149,
+ "arm_azimuth_deg": [
+  -90.0,
+  29.999999999999996,
+  150.0
+ ],
+ "home_platform_xyz_m": [
+  0.0,
+  0.0,
+  -0.91971
+ ],
+ "tool0_offset_m": -0.27998999999999996,
+ "shaft": {
+  "shaft4": {
+   "B_m": [
+    0.0,
+    -0.08843999999999999,
+    0.13419
+   ],
+   "P_offset_from_platform_m": [
+    0.0,
+    -0.09435,
+    0.0975
+   ],
+   "L0_m": 0.9564182600201651
+  },
+  "shaft5": {
+   "B_m": [
+    0.0,
+    0.11913,
+    0.13421999999999998
+   ],
+   "P_offset_from_platform_m": [
+    0.0,
+    0.0,
+    0.0975
+   ],
+   "L0_m": 0.963820679275974
+  }
+ },
+ "skipped_glb_nodes": {
+  "5": "Cube (helper)",
+  "21": "stub 10 vertex",
+  "44": "stub 10 vertex",
+  "45": "stub 6 vertex"
+ },
+ "links": {
+  "base_link": {
+   "glb_nodes": [
+    [
+     7,
+     "Base"
+    ],
+    [
+     6,
+     "logo"
+    ],
+    [
+     8,
+     "Joint axis 4"
+    ],
+    [
+     54,
+     "Joint axis 5"
+    ]
+   ],
+   "triangles": 237228,
+   "bbox_local_m": [
+    [
+     -0.4799,
+     -0.5528,
+     -0.1392
+    ],
+    [
+     0.5984,
+     0.4933,
+     0.6145
+    ]
+   ]
+  },
+  "platform": {
+   "glb_nodes": [
+    [
+     89,
+     "Delta_unit"
+    ],
+    [
+     82,
+     "Robot\\Delta\\IRB390_10_1300_STD_5D_DB_00\\Corps22.341"
+    ],
+    [
+     83,
+     "STD_5D_DB.001"
+    ],
+    [
+     84,
+     "Robot\\Delta\\IRB390_10_1300_STD_5D_DB_00\\Corps22.004"
+    ],
+    [
+     85,
+     "STD_5D_DB.003"
+    ],
+    [
+     86,
+     "Robot\\Delta\\IRB390_10_1300_STD_5D_DB_00\\Corps22.002"
+    ],
+    [
+     87,
+     "STD_5D_DB.005"
+    ],
+    [
+     77,
+     "Joint axis 4 - Delta unit"
+    ],
+    [
+     78,
+     "Joint axis 5 - Delta unit"
+    ]
+   ],
+   "triangles": 92840,
+   "bbox_local_m": [
+    [
+     -0.1816,
+     -0.1592,
+     -0.0763
+    ],
+    [
+     0.1816,
+     0.1812,
+     0.1087
+    ]
+   ]
+  },
+  "tool_flange": {
+   "glb_nodes": [
+    [
+     79,
+     "Robot\\Delta\\IRB390_10_1300_STD_5D_TD_00\\Corps1"
+    ],
+    [
+     80,
+     "Robot\\Delta\\IRB390_10_1300_STD_5D_GB_00\\Corps1"
+    ]
+   ],
+   "triangles": 32624,
+   "bbox_local_m": [
+    [
+     -0.1214,
+     -0.0779,
+     -0.28
+    ],
+    [
+     0.1072,
+     0.0779,
+     -0.0603
+    ]
+   ]
+  },
+  "upper_arm_1": {
+   "glb_nodes": [
+    [
+     17,
+     "Robot\\Axis 1\\IRB390_X_1300_STD_UA1_00\\Corps1"
+    ],
+    [
+     15,
+     "Robot\\Axis 1\\IRB390_X_1300_STD_UJ1_1_00\\Corps1"
+    ],
+    [
+     16,
+     "Robot\\Axis 1\\IRB390_X_1300_STD_UJ1_2_00\\Corps1"
+    ]
+   ],
+   "triangles": 22885,
+   "bbox_local_m": [
+    [
+     -0.0665,
+     -0.141,
+     -0.117
+    ],
+    [
+     0.5234,
+     0.141,
+     0.0665
+    ]
+   ]
+  },
+  "upper_arm_2": {
+   "glb_nodes": [
+    [
+     27,
+     "Robot\\Axis 2\\IRB390_X_1300_STD_UA1_00"
+    ],
+    [
+     22,
+     "Robot\\Axis 1\\IRB390_X_1300_STD_UJ1_1_00\\Corps1.001"
+    ],
+    [
+     23,
+     "STD_5D_DB.002"
+    ]
+   ],
+   "triangles": 22885,
+   "bbox_local_m": [
+    [
+     -0.0669,
+     -0.141,
+     -0.0792
+    ],
+    [
+     0.5287,
+     0.141,
+     0.0665
+    ]
+   ]
+  },
+  "upper_arm_3": {
+   "glb_nodes": [
+    [
+     34,
+     "Robot\\Axis 3\\IRB390_X_1300_STD_UA1_00"
+    ],
+    [
+     30,
+     "Robot\\Axis 3\\IRB390_X_1300_STD_UJ1_1_00\\Corps1"
+    ],
+    [
+     31,
+     "STD_5D_DB.004"
+    ]
+   ],
+   "triangles": 22885,
+   "bbox_local_m": [
+    [
+     -0.0665,
+     -0.141,
+     -0.1169
+    ],
+    [
+     0.5239,
+     0.141,
+     0.0665
+    ]
+   ]
+  },
+  "shaft4_inner": {
+   "glb_nodes": [
+    [
+     46,
+     "inner shaft axis 4"
+    ],
+    [
+     43,
+     "STD_4D_UC"
+    ]
+   ],
+   "triangles": 4796,
+   "bbox_local_m": [
+    [
+     -0.0276,
+     -0.0304,
+     -0.0115
+    ],
+    [
+     0.0271,
+     0.0304,
+     0.8217
+    ]
+   ]
+  },
+  "shaft4_outer": {
+   "glb_nodes": [
+    [
+     72,
+     "outer shaft axis 4"
+    ],
+    [
+     81,
+     "STD_4D_LC"
+    ]
+   ],
+   "triangles": 4846,
+   "bbox_local_m": [
+    [
+     -0.0295,
+     -0.0304,
+     0.1484
+    ],
+    [
+     0.0295,
+     0.0301,
+     0.9676
+    ]
+   ]
+  },
+  "shaft5_inner": {
+   "glb_nodes": [
+    [
+     51,
+     "inner shaft axis 5"
+    ],
+    [
+     56,
+     "STD_5D_UC"
+    ]
+   ],
+   "triangles": 4796,
+   "bbox_local_m": [
+    [
+     -0.0274,
+     -0.0304,
+     -0.0115
+    ],
+    [
+     0.0274,
+     0.0301,
+     0.8213
+    ]
+   ]
+  },
+  "shaft5_outer": {
+   "glb_nodes": [
+    [
+     69,
+     "outer piston axis 5"
+    ],
+    [
+     88,
+     "STD_5D_LC"
+    ]
+   ],
+   "triangles": 4846,
+   "bbox_local_m": [
+    [
+     -0.0295,
+     -0.0302,
+     0.1558
+    ],
+    [
+     0.0295,
+     0.0302,
+     0.9751
+    ]
+   ]
+  },
+  "rod_1_n": {
+   "glb_nodes": [
+    [
+     14,
+     "Robot\\Axis 1\\IRB390_X_1300_STD_LA1_1_00\\Corps1.001"
+    ]
+   ],
+   "triangles": 8938,
+   "bbox_local_m": [
+    [
+     -0.0201,
+     -0.0376,
+     -0.0211
+    ],
+    [
+     0.0201,
+     0.0369,
+     1.1706
+    ]
+   ]
+  },
+  "rod_1_p": {
+   "glb_nodes": [
+    [
+     9,
+     "STD_LA1_2"
+    ]
+   ],
+   "triangles": 8954,
+   "bbox_local_m": [
+    [
+     -0.0201,
+     -0.0372,
+     -0.0205
+    ],
+    [
+     0.0201,
+     0.0373,
+     1.1713
+    ]
+   ]
+  },
+  "rod_2_n": {
+   "glb_nodes": [
+    [
+     25,
+     "Robot\\Axis 2\\IRB390_X_1300_STD_LA1_1_00\\Corps1.001"
+    ]
+   ],
+   "triangles": 8938,
+   "bbox_local_m": [
+    [
+     -0.0201,
+     -0.0603,
+     -0.0525
+    ],
+    [
+     0.0201,
+     0.0142,
+     1.1393
+    ]
+   ]
+  },
+  "rod_2_p": {
+   "glb_nodes": [
+    [
+     0,
+     "Robot\\Axis 2\\IRB390_X_1300_STD_LA1_1_00\\Corps1.003"
+    ]
+   ],
+   "triangles": 8938,
+   "bbox_local_m": [
+    [
+     -0.0201,
+     -0.0599,
+     -0.0521
+    ],
+    [
+     0.0201,
+     0.0146,
+     1.1397
+    ]
+   ]
+  },
+  "rod_3_n": {
+   "glb_nodes": [
+    [
+     32,
+     "Robot\\Axis 3\\IRB390_X_1300_STD_LA2_1_00\\Corps1"
+    ]
+   ],
+   "triangles": 8986,
+   "bbox_local_m": [
+    [
+     -0.0201,
+     -0.0389,
+     -0.0226
+    ],
+    [
+     0.0201,
+     0.0356,
+     1.1691
+    ]
+   ]
+  },
+  "rod_3_p": {
+   "glb_nodes": [
+    [
+     37,
+     "Robot\\Axis 3\\IRB390_X_1300_STD_LA2_2_00\\Corps1"
+    ]
+   ],
+   "triangles": 8988,
+   "bbox_local_m": [
+    [
+     -0.0201,
+     -0.0372,
+     -0.0207
+    ],
+    [
+     0.0201,
+     0.0373,
+     1.171
+    ]
+   ]
+  }
+ },
+ "joints": {
+  "shoulder_1": "actuated, q = theta_down - 10.149deg (positif = lengan turun)",
+  "rod_1_p_a": "pasif (ball joint), dihitung solver",
+  "rod_1_p_b": "pasif (ball joint), dihitung solver",
+  "rod_1_n_a": "pasif (ball joint), dihitung solver",
+  "rod_1_n_b": "pasif (ball joint), dihitung solver",
+  "shoulder_2": "actuated, q = theta_down - 10.149deg (positif = lengan turun)",
+  "rod_2_p_a": "pasif (ball joint), dihitung solver",
+  "rod_2_p_b": "pasif (ball joint), dihitung solver",
+  "rod_2_n_a": "pasif (ball joint), dihitung solver",
+  "rod_2_n_b": "pasif (ball joint), dihitung solver",
+  "shoulder_3": "actuated, q = theta_down - 10.149deg (positif = lengan turun)",
+  "rod_3_p_a": "pasif (ball joint), dihitung solver",
+  "rod_3_p_b": "pasif (ball joint), dihitung solver",
+  "rod_3_n_a": "pasif (ball joint), dihitung solver",
+  "rod_3_n_b": "pasif (ball joint), dihitung solver",
+  "delta_x": "virtual: perpindahan platform dari home",
+  "delta_y": "virtual",
+  "delta_z": "virtual",
+  "axis4_tool": "rotasi gripper (sumbu 4), kontinu",
+  "shaft4_a": "pasif (U-joint + teleskop), dihitung solver",
+  "shaft4_b": "pasif (U-joint + teleskop), dihitung solver",
+  "shaft4_ext": "pasif (U-joint + teleskop), dihitung solver",
+  "shaft5_a": "pasif (U-joint + teleskop), dihitung solver",
+  "shaft5_b": "pasif (U-joint + teleskop), dihitung solver",
+  "shaft5_ext": "pasif (U-joint + teleskop), dihitung solver"
+ }
+}

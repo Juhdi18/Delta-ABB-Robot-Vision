@@ -1,0 +1,38 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 200
+    use_sim_time: true
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    delta_position_controller:
+      type: forward_command_controller/ForwardCommandController
+
+delta_position_controller:
+  ros__parameters:
+    interface_name: position
+    joints:
+      - shoulder_1
+      - rod_1_p_a
+      - rod_1_p_b
+      - rod_1_n_a
+      - rod_1_n_b
+      - shoulder_2
+      - rod_2_p_a
+      - rod_2_p_b
+      - rod_2_n_a
+      - rod_2_n_b
+      - shoulder_3
+      - rod_3_p_a
+      - rod_3_p_b
+      - rod_3_n_a
+      - rod_3_n_b
+      - delta_x
+      - delta_y
+      - delta_z
+      - axis4_tool
+      - shaft4_a
+      - shaft4_b
+      - shaft4_ext
+      - shaft5_a
+      - shaft5_b
+      - shaft5_ext

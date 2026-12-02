@@ -1,0 +1,262 @@
+<?xml version="1.0"?>
+<robot name="irb390">
+  <!-- scale=0.03 m/unit-model. Limit joint = PLACEHOLDER, sesuaikan dgn datasheet. Nilai joint 0 = pose tersimpan di GLB. -->
+  <material name="mat_base_link"><color rgba="0.806000 0.806000 0.806000 1.000000"/></material>
+  <material name="mat_platform"><color rgba="0.806000 0.806000 0.806000 1.000000"/></material>
+  <material name="mat_tool_flange"><color rgba="0.051000 0.051000 0.051000 1.000000"/></material>
+  <material name="mat_upper_arm_1"><color rgba="0.806000 0.806000 0.806000 1.000000"/></material>
+  <material name="mat_upper_arm_2"><color rgba="0.806000 0.806000 0.806000 1.000000"/></material>
+  <material name="mat_upper_arm_3"><color rgba="0.806000 0.806000 0.806000 1.000000"/></material>
+  <material name="mat_shaft4_inner"><color rgba="0.502000 0.512000 0.540000 1.000000"/></material>
+  <material name="mat_shaft4_outer"><color rgba="0.502000 0.512000 0.540000 1.000000"/></material>
+  <material name="mat_shaft5_inner"><color rgba="0.502000 0.512000 0.540000 1.000000"/></material>
+  <material name="mat_shaft5_outer"><color rgba="0.502000 0.512000 0.540000 1.000000"/></material>
+  <material name="mat_rod_1_n"><color rgba="0.622000 0.655000 0.655000 1.000000"/></material>
+  <material name="mat_rod_1_p"><color rgba="0.622000 0.655000 0.655000 1.000000"/></material>
+  <material name="mat_rod_2_n"><color rgba="0.622000 0.655000 0.655000 1.000000"/></material>
+  <material name="mat_rod_2_p"><color rgba="0.622000 0.655000 0.655000 1.000000"/></material>
+  <material name="mat_rod_3_n"><color rgba="0.622000 0.655000 0.655000 1.000000"/></material>
+  <material name="mat_rod_3_p"><color rgba="0.622000 0.655000 0.655000 1.000000"/></material>
+
+  <!-- World -->
+  <link name="world"/>
+  <joint name="world_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 1.5" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Object -->
+  <link name="box">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.05 0.05"/>
+      </geometry>
+      <material name="warna_box">
+        <color rgba="0.8 0.3 0.1 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="box_joint" type="fixed">
+    <parent link="world"/>
+    <child link="box"/>
+    <origin xyz="0.6 0.6 0.5" rpy="0 0 0"/>
+  </joint>
+
+
+  <!-- Robot Link -->
+  <link name="base_link"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/base_link.stl"/>
+  </geometry><material name="mat_base_link"/></visual></link>
+  <link name="upper_arm_1"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/upper_arm_1.stl"/>
+  </geometry><material name="mat_upper_arm_1"/></visual></link>
+  <joint name="shoulder_1" type="revolute">
+    <parent link="base_link"/><child link="upper_arm_1"/>
+    <origin xyz="0.000000 -0.413520 0.000000" rpy="0.000000 -0.000000 -1.570796"/>
+    <axis xyz="0.000000 1.000000 0.000000"/>
+    <limit lower="-0.9" upper="1.6" effort="100" velocity="10"/>
+  </joint>
+  <link name="rod_1_p_gimbal"/>
+  <link name="rod_1_p"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/rod_1_p.stl"/>
+  </geometry><material name="mat_rod_1_p"/></visual></link>
+  <joint name="rod_1_p_a" type="revolute">
+    <parent link="upper_arm_1"/><child link="rod_1_p_gimbal"/>
+    <origin xyz="0.494047 0.112200 -0.088439" rpy="-2.378320 -0.000000 1.570796"/>
+    <axis xyz="1.000000 0.000000 0.000000"/>
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10"/>
+  </joint>
+  <joint name="rod_1_p_b" type="revolute">
+    <parent link="rod_1_p_gimbal"/><child link="rod_1_p"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0.000000 1.000000 0.000000"/>
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10"/>
+  </joint>
+  <link name="rod_1_n_gimbal"/>
+  <link name="rod_1_n"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/rod_1_n.stl"/>
+  </geometry><material name="mat_rod_1_n"/></visual></link>
+  <joint name="rod_1_n_a" type="revolute">
+    <parent link="upper_arm_1"/><child link="rod_1_n_gimbal"/>
+    <origin xyz="0.494047 -0.112200 -0.088439" rpy="-2.378320 -0.000000 1.570796"/>
+    <axis xyz="1.000000 0.000000 0.000000"/>
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10"/>
+  </joint>
+  <joint name="rod_1_n_b" type="revolute">
+    <parent link="rod_1_n_gimbal"/><child link="rod_1_n"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0.000000 1.000000 0.000000"/>
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10"/>
+  </joint>
+  <link name="upper_arm_2"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/upper_arm_2.stl"/>
+  </geometry><material name="mat_upper_arm_2"/></visual></link>
+  <joint name="shoulder_2" type="revolute">
+    <parent link="base_link"/><child link="upper_arm_2"/>
+    <origin xyz="0.358119 0.206760 0.000000" rpy="0.000000 -0.000000 0.523599"/>
+    <axis xyz="0.000000 1.000000 0.000000"/>
+    <limit lower="-0.9" upper="1.6" effort="100" velocity="10"/>
+  </joint>
+  <link name="rod_2_p_gimbal"/>
+  <link name="rod_2_p"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/rod_2_p.stl"/>
+  </geometry><material name="mat_rod_2_p"/></visual></link>
+  <joint name="rod_2_p_a" type="revolute">
+    <parent link="upper_arm_2"/><child link="rod_2_p_gimbal"/>
+    <origin xyz="0.494047 0.112200 -0.088439" rpy="-2.378320 0.000000 1.570796"/>
+    <axis xyz="1.000000 0.000000 0.000000"/>
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10"/>
+  </joint>
+  <joint name="rod_2_p_b" type="revolute">
+    <parent link="rod_2_p_gimbal"/><child link="rod_2_p"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0.000000 1.000000 0.000000"/>
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10"/>
+  </joint>
+  <link name="rod_2_n_gimbal"/>
+  <link name="rod_2_n"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/rod_2_n.stl"/>
+  </geometry><material name="mat_rod_2_n"/></visual></link>
+  <joint name="rod_2_n_a" type="revolute">
+    <parent link="upper_arm_2"/><child link="rod_2_n_gimbal"/>
+    <origin xyz="0.494047 -0.112200 -0.088439" rpy="-2.378320 0.000000 1.570796"/>
+    <axis xyz="1.000000 0.000000 0.000000"/>
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10"/>
+  </joint>
+  <joint name="rod_2_n_b" type="revolute">
+    <parent link="rod_2_n_gimbal"/><child link="rod_2_n"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0.000000 1.000000 0.000000"/>
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10"/>
+  </joint>
+  <link name="upper_arm_3"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/upper_arm_3.stl"/>
+  </geometry><material name="mat_upper_arm_3"/></visual></link>
+  <joint name="shoulder_3" type="revolute">
+    <parent link="base_link"/><child link="upper_arm_3"/>
+    <origin xyz="-0.358119 0.206760 0.000000" rpy="0.000000 -0.000000 2.617994"/>
+    <axis xyz="0.000000 1.000000 0.000000"/>
+    <limit lower="-0.9" upper="1.6" effort="100" velocity="10"/>
+  </joint>
+  <link name="rod_3_p_gimbal"/>
+  <link name="rod_3_p"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/rod_3_p.stl"/>
+  </geometry><material name="mat_rod_3_p"/></visual></link>
+  <joint name="rod_3_p_a" type="revolute">
+    <parent link="upper_arm_3"/><child link="rod_3_p_gimbal"/>
+    <origin xyz="0.494047 0.112200 -0.088439" rpy="-2.378320 -0.000000 1.570796"/>
+    <axis xyz="1.000000 0.000000 0.000000"/>
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10"/>
+  </joint>
+  <joint name="rod_3_p_b" type="revolute">
+    <parent link="rod_3_p_gimbal"/><child link="rod_3_p"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0.000000 1.000000 0.000000"/>
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10"/>
+  </joint>
+  <link name="rod_3_n_gimbal"/>
+  <link name="rod_3_n"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/rod_3_n.stl"/>
+  </geometry><material name="mat_rod_3_n"/></visual></link>
+  <joint name="rod_3_n_a" type="revolute">
+    <parent link="upper_arm_3"/><child link="rod_3_n_gimbal"/>
+    <origin xyz="0.494047 -0.112200 -0.088439" rpy="-2.378320 -0.000000 1.570796"/>
+    <axis xyz="1.000000 0.000000 0.000000"/>
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10"/>
+  </joint>
+  <joint name="rod_3_n_b" type="revolute">
+    <parent link="rod_3_n_gimbal"/><child link="rod_3_n"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0.000000 1.000000 0.000000"/>
+    <limit lower="-1.5" upper="1.5" effort="100" velocity="10"/>
+  </joint>
+  <link name="platform_x"/>
+  <link name="platform_y"/>
+  <link name="platform"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/platform.stl"/>
+  </geometry><material name="mat_platform"/></visual></link>
+  <joint name="delta_x" type="prismatic">
+    <parent link="base_link"/><child link="platform_x"/>
+    <origin xyz="0.000000 0.000000 -0.919710" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="1.000000 0.000000 0.000000"/>
+    <limit lower="-1.0" upper="1.0" effort="100" velocity="10"/>
+  </joint>
+  <joint name="delta_y" type="prismatic">
+    <parent link="platform_x"/><child link="platform_y"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0.000000 1.000000 0.000000"/>
+    <limit lower="-1.0" upper="1.0" effort="100" velocity="10"/>
+  </joint>
+  <joint name="delta_z" type="prismatic">
+    <parent link="platform_y"/><child link="platform"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0.000000 0.000000 1.000000"/>
+    <limit lower="-1.0" upper="1.0" effort="100" velocity="10"/>
+  </joint>
+  <link name="tool_flange"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/tool_flange.stl"/>
+  </geometry><material name="mat_tool_flange"/></visual></link>
+  <joint name="axis4_tool" type="continuous">
+    <parent link="platform"/><child link="tool_flange"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0.000000 0.000000 1.000000"/>
+  </joint>
+  <link name="tool0"/>
+  <joint name="tool0_fixed" type="fixed">
+    <parent link="tool_flange"/><child link="tool0"/>
+    <origin xyz="0.000000 0.000000 -0.279990" rpy="0.000000 0.000000 0.000000"/>
+  </joint>
+  <link name="shaft4_inner_gimbal"/>
+  <link name="shaft4_inner"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/shaft4_inner.stl"/>
+  </geometry><material name="mat_shaft4_inner"/></visual></link>
+  <link name="shaft4_outer"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/shaft4_outer.stl"/>
+  </geometry><material name="mat_shaft4_outer"/></visual></link>
+  <joint name="shaft4_a" type="revolute">
+    <parent link="base_link"/><child link="shaft4_inner_gimbal"/>
+    <origin xyz="0.000000 -0.088440 0.134190" rpy="-3.135413 -0.000000 3.141593"/>
+    <axis xyz="1.000000 0.000000 0.000000"/>
+    <limit lower="-1.0" upper="1.0" effort="100" velocity="10"/>
+  </joint>
+  <joint name="shaft4_b" type="revolute">
+    <parent link="shaft4_inner_gimbal"/><child link="shaft4_inner"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0.000000 1.000000 0.000000"/>
+    <limit lower="-1.0" upper="1.0" effort="100" velocity="10"/>
+  </joint>
+  <joint name="shaft4_ext" type="prismatic">
+    <parent link="shaft4_inner"/><child link="shaft4_outer"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0.000000 0.000000 1.000000"/>
+    <limit lower="-0.3" upper="0.3" effort="100" velocity="10"/>
+  </joint>
+  <link name="shaft5_inner_gimbal"/>
+  <link name="shaft5_inner"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/shaft5_inner.stl"/>
+  </geometry><material name="mat_shaft5_inner"/></visual></link>
+  <link name="shaft5_outer"><visual><geometry>
+    <mesh filename="package://delta_juhdi/meshes/shaft5_outer.stl"/>
+  </geometry><material name="mat_shaft5_outer"/></visual></link>
+  <joint name="shaft5_a" type="revolute">
+    <parent link="base_link"/><child link="shaft5_inner_gimbal"/>
+    <origin xyz="0.000000 0.119130 0.134220" rpy="-3.017674 -0.000000 3.141593"/>
+    <axis xyz="1.000000 0.000000 0.000000"/>
+    <limit lower="-1.0" upper="1.0" effort="100" velocity="10"/>
+  </joint>
+  <joint name="shaft5_b" type="revolute">
+    <parent link="shaft5_inner_gimbal"/><child link="shaft5_inner"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0.000000 1.000000 0.000000"/>
+    <limit lower="-1.0" upper="1.0" effort="100" velocity="10"/>
+  </joint>
+  <joint name="shaft5_ext" type="prismatic">
+    <parent link="shaft5_inner"/><child link="shaft5_outer"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0.000000 0.000000 1.000000"/>
+    <limit lower="-0.3" upper="0.3" effort="100" velocity="10"/>
+  </joint>
+</robot>
