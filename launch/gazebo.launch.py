@@ -2,9 +2,7 @@
 Gazebo (gz sim) untuk IRB 390 -- kinematic replay via ros2_control.
 
   ros2 launch delta_juhdi gazebo.launch.py                 # demo lingkaran
-  ros2 launch delta_juhdi gazebo.launch.py mode:=topic     # ikut /delta_target_offset (pakai delta_slider_gz.py)
-  ros2 launch delta_juhdi gazebo.launch.py mode:=pick_place            # demo ambil-taruh 3 kubus dgn gripper vakum
-  ros2 launch delta_juhdi gazebo.launch.py mode:=pick_place loop:=true # ulang terus (bolak-balik)
+  ros2 launch delta_juhdi gazebo.launch.py mode:=topic     # ikut /delta_target_offset (utk delta_vision / delta_slider_gz)
   ros2 launch delta_juhdi gazebo.launch.py rviz:=true      # + RViz (Fixed Frame = world) + tampilan 2 kamera
   ros2 launch delta_juhdi gazebo.launch.py gz_flavor:=gz   # paksa Harmonic (default: auto dari $ROS_DISTRO)
 
@@ -105,16 +103,12 @@ def _setup(context):
     tool_rate = LaunchConfiguration('tool_rate').perform(context)
     if tool_rate == 'auto':                      # tool hanya berputar di demo lingkaran; saat memegang objek harus diam
         tool_rate = '1.0' if mode == 'circle' else '0.0'
-    cparams = {'use_sim_time': True, 'mode': 'topic' if mode == 'pick_place' else mode, 'tool_rate': float(tool_rate)}
-    if mode == 'pick_place':
-        cparams['max_speed'] = 1.0               # profil kecepatan diatur delta_pick_place.py
+    cparams = {'use_sim_time': True, 'mode': mode, 'tool_rate': float(tool_rate)}
+    if mode == 'topic':
+        cparams['max_speed'] = 1.0               # profil kecepatan diatur oleh pengirim topik (misal delta_vision.py)
     commander = Node(package='delta_juhdi', executable='delta_gz_commander.py', output='screen', parameters=[cparams])
     vacuum = Node(package='delta_juhdi', executable='vacuum_gripper.py', output='screen', parameters=[{'use_sim_time': True}])
     after_ctrl = [commander, vacuum]
-    if mode == 'pick_place':
-        after_ctrl.append(Node(package='delta_juhdi', executable='delta_pick_place.py', output='screen',
-                               parameters=[{'use_sim_time': True,
-                                            'loop': LaunchConfiguration('loop').perform(context) == 'true'}]))
 
     actions += [create,
                 RegisterEventHandler(OnProcessExit(target_action=create, on_exit=[spawn_jsb])),
@@ -130,9 +124,8 @@ def _setup(context):
 def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('gz_flavor', default_value='auto', description='auto | ignition | gz'),
-        DeclareLaunchArgument('mode', default_value='circle', description='circle | topic | pick_place'),
+        DeclareLaunchArgument('mode', default_value='circle', description='circle | topic'),
         DeclareLaunchArgument('world', default_value='pick_place', description="'pick_place' = world bawaan paket (meja+kubus+kamera); atau nama/path world lain"),
-        DeclareLaunchArgument('loop', default_value='false', description='mode:=pick_place -> ulangi terus'),
         DeclareLaunchArgument('tool_rate', default_value='auto', description='rad/s putaran tool (auto: circle=1, lainnya=0)'),
         DeclareLaunchArgument('headless', default_value='false'),
         DeclareLaunchArgument('rviz', default_value='false'),
