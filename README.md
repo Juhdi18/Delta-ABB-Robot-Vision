@@ -58,11 +58,18 @@ Then run either:
 
 1. **`getpos_vision.py`** subscribes to `/hand_camera/image_raw` with `continuous:=False` by default (minimal CPU usage). When `/getpos_vision/capture` (`std_srvs/srv/Trigger`) is called, it runs HSV color segmentation (`Merah`, `Hijau`, `Biru`) and 2D homography pixel-to-world conversion **once**, publishing `/all_detected_objects` (`geometry_msgs/PoseArray`) and `/all_detected_labels` (`std_msgs/String` JSON).
    - To enable live tuning sliders: `ros2 run delta_juhdi getpos_vision.py --ros-args -p show_sliders:=True -p continuous:=True`
-2. **`delta_vision.py`** uses Gazebo `/clock` (`use_sim_time:=True`), moves to `capture_offset` (default `[0.0, 0.0, 0.0]`), waits `start_delay`, calls `/getpos_vision/capture` once, assigns color-sorted `place_slots` (2-column grid per color zone), validates IK (`_plan()`), and executes the pick & place sequence.
+2. **`delta_vision.py`** uses Gazebo `/clock` (`use_sim_time:=True`), moves to `capture_offset` (default `[0.0, 0.0, 0.0]`), waits `start_delay`, calls `/getpos_vision/capture` once, assigns color-sorted `place_slots` (3-column grid per color zone), validates IK (`_plan()`), and executes the pick & place sequence.
    - To trigger capture manually instead of on startup: run with `-p auto_capture:=False` and call:
      ```bash
      ros2 service call /delta_vision/record_and_plan std_srvs/srv/Trigger {}
      ```
+
+### Demo (Image & Video)
+<!-- Replace the paths below with your image/video files (e.g. in media/) or drag & drop directly on GitHub -->
+![Vision Detection Preview](media/vision_detection.png)
+
+<!-- Drag & drop an .mp4 file here in GitHub's web editor, or link a GIF: -->
+![Vision Pick and Place Demo](media/vision_demo.gif)
 
 ---
 
