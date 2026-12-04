@@ -69,7 +69,7 @@ Then run either:
 ![Vision Detection Preview](media/SS2.png)
 ![Vision Detection Preview](media/SS3.png)
 
-![Vision Pick and Place Demo](media/demo.mp4)
+![Vision Pick and Place Demo](media/demo.gif)
 
 ---
 
