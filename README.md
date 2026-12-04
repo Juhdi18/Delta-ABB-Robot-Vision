@@ -43,13 +43,13 @@ Then run either:
   ```bash
   ros2 run delta_juhdi delta_slider_gz.py
   ```
-- **Vision-based color-sorting pick & place** (in two other terminals):
+- **Vision-based color-sorting pick & place** (using `vision.launch.py` in another terminal):
   ```bash
-  # Terminal 2: 1-shot OpenCV object detector
-  ros2 run delta_juhdi getpos_vision.py
-
-  # Terminal 3: move to capture_offset, record 1x, plan & execute color-sorted pick & place
-  ros2 run delta_juhdi delta_vision.py
+  ros2 launch delta_juhdi vision.launch.py
+  # Example with custom capture height and delay:
+  ros2 launch delta_juhdi vision.launch.py capture_offset:="[0.0, 0.0, 0.3]" start_delay:=3.0
+  # Show all available launch arguments:
+  ros2 launch delta_juhdi vision.launch.py --show-args
   ```
 
 ---

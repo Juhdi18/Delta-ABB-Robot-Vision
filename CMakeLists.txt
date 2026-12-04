@@ -20,7 +20,6 @@ install(
     scripts/delta_gz_commander.py
     scripts/delta_slider_gz.py
     scripts/vacuum_gripper.py
-    scripts/delta_pick_place.py
     scripts/delta_vision.py
     scripts/getpos_vision.py
   DESTINATION lib/${PROJECT_NAME}

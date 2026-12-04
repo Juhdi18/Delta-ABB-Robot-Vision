@@ -124,7 +124,7 @@ def _setup(context):
 def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('gz_flavor', default_value='auto', description='auto | ignition | gz'),
-        DeclareLaunchArgument('mode', default_value='circle', description='circle | topic'),
+        DeclareLaunchArgument('mode', default_value='topic', description='circle | topic'),
         DeclareLaunchArgument('world', default_value='pick_place', description="'pick_place' = world bawaan paket (meja+kubus+kamera); atau nama/path world lain"),
         DeclareLaunchArgument('tool_rate', default_value='auto', description='rad/s putaran tool (auto: circle=1, lainnya=0)'),
         DeclareLaunchArgument('headless', default_value='false'),

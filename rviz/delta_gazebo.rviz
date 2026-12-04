@@ -1,39 +1,287 @@
 Panels:
   - Class: rviz_common/Displays
+    Help Height: 70
     Name: Displays
+    Property Tree Widget:
+      Expanded: ~
+      Splitter Ratio: 0.5
+    Tree Height: 302
 Visualization Manager:
   Class: ""
   Displays:
-    - Class: rviz_default_plugins/Grid
+    - Alpha: 0.5
+      Cell Size: 1
+      Class: rviz_default_plugins/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Line Style:
+        Line Width: 0.029999999329447746
+        Value: Lines
       Name: Grid
-      Enabled: true
-    - Class: rviz_default_plugins/RobotModel
-      Name: RobotModel
-      Enabled: true
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 10
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Collision Enabled: false
+      Description File: ""
+      Description Source: Topic
       Description Topic:
-        Value: /robot_description
         Depth: 5
         Durability Policy: Transient Local
         History Policy: Keep Last
         Reliability Policy: Reliable
+        Value: /robot_description
+      Enabled: true
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+        base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        hand_camera_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        platform:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        platform_x:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        platform_y:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rod_1_n:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rod_1_n_gimbal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rod_1_p:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rod_1_p_gimbal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rod_2_n:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rod_2_n_gimbal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rod_2_p:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rod_2_p_gimbal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rod_3_n:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rod_3_n_gimbal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rod_3_p:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        rod_3_p_gimbal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        shaft4_inner:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        shaft4_inner_gimbal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        shaft4_outer:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        shaft5_inner:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        shaft5_inner_gimbal:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        shaft5_outer:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        tool0:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        tool_flange:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        upper_arm_1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        upper_arm_2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        upper_arm_3:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        vacuum_cup:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        vacuum_cup_tip:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        world:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+      Mass Properties:
+        Inertia: false
+        Mass: false
+      Name: RobotModel
+      TF Prefix: ""
+      Update Interval: 0
+      Value: true
+      Visual Enabled: true
     - Class: rviz_default_plugins/TF
-      Name: TF
       Enabled: false
+      Frame Timeout: 15
+      Frames:
+        All Enabled: true
+      Marker Scale: 1
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+      Tree:
+        {}
+      Update Interval: 0
+      Value: false
     - Class: rviz_default_plugins/Image
+      Enabled: false
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
       Name: Kamera tangan (eye-in-hand)
-      Enabled: true
+      Normalize Range: true
       Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
         Value: /hand_camera/image_raw
-        Depth: 5
-        Reliability Policy: Best Effort
+      Value: false
     - Class: rviz_default_plugins/Image
-      Name: Kamera scene (tetap)
       Enabled: true
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: Kamera scene (tetap)
+      Normalize Range: true
       Topic:
-        Value: /scene_camera/image_raw
         Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
         Reliability Policy: Best Effort
+        Value: /scene_camera/image_raw
+      Value: true
+  Enabled: true
   Global Options:
+    Background Color: 48; 48; 48
     Fixed Frame: world
     Frame Rate: 30
-  Enabled: true
+  Name: root
+  Tools: ~
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 10
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 0.7853981852531433
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz_default_plugins)
+      Yaw: 0.7853981852531433
+    Saved: ~
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 720
+  Hide Left Dock: false
+  Hide Right Dock: false
+  Kamera scene (tetap):
+    collapsed: false
+  Kamera tangan (eye-in-hand):
+    collapsed: false
+  QMainWindow State: 000000ff00000000fd0000000100000000000001560000027afc0200000003fb00000036004b0061006d006500720061002000740061006e00670061006e00200028006500790065002d0069006e002d00680061006e0064002902000004c40000001b000002bc00000219fb00000028004b0061006d0065007200610020007300630065006e006500200028007400650074006100700029010000003b000000c50000002800fffffffb000000100044006900730070006c0061007900730100000106000001af000000c700ffffff000001600000027a00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Width: 700
+  X: 1220
+  Y: 562

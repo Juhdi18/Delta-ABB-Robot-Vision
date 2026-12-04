@@ -116,9 +116,9 @@ class DeltaVision(Node):
         # 1. Simpan snapshot hasil rekaman 1x
         self.recorded_objects = [dict(obj) for obj in objects]
 
-        # 2. Masukkan ke self.scene['objects'] dan buat place_slots per warna (2 kolom x N baris)
-        #    Merah: Y=[-0.22, -0.16] | Hijau: Y=[-0.03, 0.03] | Biru: Y=[0.15, 0.21], X=0.32, 0.38, 0.44
-        color_base_y = {'Merah': -0.22, 'Hijau': -0.03, 'Biru': 0.15}
+        # 2. Masukkan ke self.scene['objects'] dan buat place_slots per warna (3 kolom x N baris)
+        #    Semua titik berada di X=[0.32..0.44] dan Y=[-0.24..+0.24] agar terjangkau IK (muat >= 9 kubus/warna)
+        color_base_y = {'Merah': -0.24, 'Hijau': -0.055, 'Biru': 0.13}
         color_count = {}
         objects_list = []
         slots_list = []
@@ -128,9 +128,9 @@ class DeltaVision(Node):
             idx = color_count.get(color, 0)
             color_count[color] = idx + 1
 
-            row, col = divmod(idx, 1)
+            row, col = divmod(idx, 3)
             slot_x = 0.32 + row * 0.06
-            slot_y = color_base_y.get(color, -0.03) + col * 0.06
+            slot_y = color_base_y.get(color, -0.055) + col * 0.055
 
             objects_list.append({
                 'name': obj['label'],

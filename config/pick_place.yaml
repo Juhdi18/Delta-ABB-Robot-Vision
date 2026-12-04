@@ -59,10 +59,7 @@ objects:                      # Grid 5 baris ganjil x 5 kolom ganjil (Total 25 k
 - {name: cube_9_7_green, size: [0.05, 0.05, 0.05], mass: 0.10, color: [0.10, 0.70, 0.20], xy: [0.25,  0.21]}
 - {name: cube_9_9_red,   size: [0.05, 0.05, 0.05], mass: 0.10, color: [0.90, 0.10, 0.10], xy: [0.25,  0.35]}
 
-place_slots:                  # tujuan peletakan (urut sesuai objects)
-  - [0.38, -0.12]
-  - [0.38,  0.00]
-  - [0.38,  0.12]
+place_slots: []
 
 cameras:
   hand:                       # eye-in-hand, menempel di platform (tidak ikut berputar dgn tool)
