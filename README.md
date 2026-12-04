@@ -65,11 +65,11 @@ Then run either:
      ```
 
 ### Demo (Image & Video)
-<!-- Replace the paths below with your image/video files (e.g. in media/) or drag & drop directly on GitHub -->
-![Vision Detection Preview](media/vision_detection.png)
+![Vision Detection Preview](media/SS1.png)
+![Vision Detection Preview](media/SS2.png)
+![Vision Detection Preview](media/SS3.png)
 
-<!-- Drag & drop an .mp4 file here in GitHub's web editor, or link a GIF: -->
-![Vision Pick and Place Demo](media/vision_demo.gif)
+![Vision Pick and Place Demo](media/demo.mp4)
 
 ---
 
